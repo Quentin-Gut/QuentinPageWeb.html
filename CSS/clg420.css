@@ -1,0 +1,54 @@
+:root {
+    --duration: 0.75s;
+    --detailsPadding: 25px;
+    interpolate-size: allow-keywords;
+}
+
+summary {
+    cursor: pointer;
+    padding: var(--detailsPadding);
+    background: #f3f3f3;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    list-style: none;
+
+    &::marker {
+        font-size: 1.0em;
+    }
+}
+
+details {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin: 10px 0;
+    overflow: clip;
+
+    div {
+        padding: var(--detailsPadding);
+        background: #fff;
+        border-top: 1px solid #ddd;
+    }
+
+    span {
+        font-family: monospace;
+        font-size: 0.95em;
+        color: #444;
+    }
+
+    &::details-content {
+        opacity: 0;
+        block-size: 0;
+        overflow-y: clip;
+
+        transition:
+            content-visibility var(--duration) allow-discrete,
+            opacity var(--duration),
+            block-size var(--duration);
+    }
+
+    &[open]::details-content {
+        opacity: 1;
+        block-size: auto;
+    }
+}
